@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Eventi del club</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="icon" type="image/jpeg" href="img/Logo_Spice(1).png">
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Lobster&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="img/Logo Spice Girls.jpg" alt="Bootstrap" width="96" height="120">
+            </a>
+            <div class="navbar-title">
+                <h1>Spice Girls</h1>
+            </div>
+            <div class="navbar-menu-toggle">
+                <button class="hamburger" id="hamburger-button">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+        <ul class="navbar-menu" id="navbar-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Divisa.html">Divisa e cavalli</a></li>
+            <li><a href="Requisiti.html">Requisiti ed applicazioni</a></li>
+            <li><a href="Eventi.html">Eventi</a></li>
+            <li><a href="Sez_Foto.html">Galleria</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2 class="eventi-title">Ecco qui gli eventi principali</h2>
+    </div>
+    <div class="eventi-cards-grid">
+        <a href="Pink_Ghost_Evento.html" class="eventi-card">
+            <div class="eventi-card__icon">
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div class="eventi-card__body">
+                <h3 class="eventi-card__title">Collaborazione</h3>
+                <p class="eventi-card__text">Collaborazione con il club <span class="eventi-highlight">Pink Ghost</span></p>
+            </div>
+        </a>
+        <a href="Trenino_Evento.html" class="eventi-card">
+            <div class="eventi-card__icon">
+                <i class="fa-solid fa-train"></i>
+            </div>
+            <div class="eventi-card__body">
+                <h3 class="eventi-card__title">Trenino</h3>
+                <p class="eventi-card__text">Il trenino di natale fatto con il server</p>
+            </div>
+        </a>
+        <a href="Parata_Carnevale.html" class="eventi-card">
+            <div class="eventi-card__icon">
+                <i class="fa-solid fa-masks-theater"></i>
+            </div>
+            <div class="eventi-card__body">
+                <h3 class="eventi-card__title">Parata di Carnevale</h3>
+                <p class="eventi-card__text">Un'esperienza indimenticabile a cavallo durante il <span class="eventi-highlight">carnevale</span></p>
+            </div>
+        </a>
+    </div>
+    <style>
+    .eventi-title {
+        text-align: center;
+    }
+    .eventi-cards-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: 2rem;
+        margin: 2rem 0;
+        transition: gap 0.2s;
+    }
+    .eventi-card {
+        flex: 1 1 260px;
+        max-width: 350px;
+        min-width: 220px;
+        margin: 0 0.2rem;
+        background: #fff7fb;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(221, 82, 184, 0.10), 0 1.5px 8px rgba(0,0,0,0.07);
+        padding: 2.2rem 2.2rem 1.5rem 2.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 1.5px solid #ffe9f6;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+    .eventi-card:visited {
+        color: inherit;
+    }
+    .eventi-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 8px 32px rgba(221, 82, 184, 0.18), 0 2px 12px rgba(0,0,0,0.10);
+        border-color: #dd52b8;
+        text-decoration: none;
+    }
+    .eventi-card__icon {
+        font-size: 2.8rem;
+        color: #dd52b8;
+        margin-bottom: 1.2rem;
+    }
+    .eventi-card__title {
+        font-family: 'Lobster', cursive;
+        color: #dd52b8;
+        font-size: 1.5rem;
+        margin-bottom: 0.7rem;
+        text-align: center;
+    }
+    .eventi-card__text {
+        font-family: 'Merriweather', serif;
+        color: #444;
+        font-size: 1.08rem;
+        text-align: center;
+        margin-bottom: 0;
+    }
+    .eventi-highlight {
+        color: #ff1493;
+        font-weight: bold;
+    }
+    /* Se ci sono 1-2 card: meno gap e più centrato */
+    .eventi-cards-grid:has(.eventi-card:nth-child(2)):not(:has(.eventi-card:nth-child(3))) {
+        gap: 1.1rem;
+    }
+    .eventi-cards-grid:has(.eventi-card:nth-child(1)):not(:has(.eventi-card:nth-child(2))) {
+        gap: 0.5rem;
+    }
+    @media (max-width: 600px) {
+        .eventi-cards-grid {
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .eventi-card {
+            max-width: 98vw;
+            min-width: 90vw;
+            padding: 1.2rem 0.7rem 1.2rem 0.7rem;
+        }
+    }
+    @media (min-width: 601px) {
+        .eventi-cards-grid:has(.eventi-card:nth-child(-n+3)) {
+            gap: 1.2rem;
+        }
+        .eventi-cards-grid:has(.eventi-card:nth-child(4)),
+        .eventi-cards-grid:has(.eventi-card:nth-child(5)) {
+            gap: 1.5rem;
+        }
+    }
+    </style>
+        <script src="navbar.js"></script>
+</body>
+</html>

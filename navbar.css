@@ -1,0 +1,1012 @@
+/* ===== IMPORT FONT ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navbar {
+    background-color: #dd52b8;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+/* Logo a sinistra */
+.navbar-brand {
+    width: 60px;
+    display: flex;
+    align-items: center;
+    flex: 0 0 60px;
+}
+
+.navbar-brand img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Titolo Spice Girls al centro */
+.navbar-title {
+    flex: 1;
+    text-align: center;
+    font-family:'Mea Culpa';
+}
+
+.navbar-title h1 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Noto Serif', serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Menu Hamburger a destra */
+.navbar-menu-toggle {
+    width: 60px;
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 60px;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+}
+
+.hamburger .bar {
+    position: absolute;
+    width: 30px;
+    height: 4px;
+    background-color: #fff;
+    border-radius: 4px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    left: 50%;
+    transform-origin: center center;
+}
+
+.hamburger .bar:nth-child(1) { transform: translate(-50%, -9px); }
+.hamburger .bar:nth-child(2) { transform: translate(-50%, 0); }
+.hamburger .bar:nth-child(3) { transform: translate(-50%, 9px); }
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translate(-50%, 0) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+    transform: translate(-50%, 0) scaleX(0);
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translate(-50%, 0) rotate(-45deg);
+}
+
+.hamburger:focus { outline: none; }
+
+/* Prevent clipping of hamburger/X when site is hosted (overflow from parents) */
+.navbar, .navbar-menu-toggle, .container, .navbar-menu {
+    overflow: visible;
+}
+
+/* Ensure hamburger sits above other elements on hosted pages */
+.hamburger {
+    z-index: 99999; /* very high to avoid being under other UI */
+}
+
+/* Add a subtle outer glow so X stays visible on different backgrounds */
+.hamburger .bar {
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.06) inset, 0 0 6px rgba(0,0,0,0.04);
+}
+
+/* Menu di navigazione */
+.navbar-menu {
+    display: none;
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #dd52b8;
+    flex-direction: column;
+    min-width: 250px;
+    border-top: 2px solid #ff1493;
+    z-index: 999;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-menu.active {
+    display: flex;
+}
+
+.navbar-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    display: block;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar-menu li:last-child a {
+    border-bottom: none;
+}
+
+.navbar-menu li a:hover {
+    background-color: #ff1493;
+    color: #ffffff;
+}
+
+/* ===== MAIN CALLOUT / CONTENT BOX ===== */
+.content {
+    max-width: 960px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(221, 82, 184, 0.18);
+    border-top: 6px solid #dd52b8;
+}
+
+.content--wide {
+    max-width: 1200px;
+}
+
+.content h2 {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.content p {
+    font-family: 'Merriweather', serif;
+    color: #333333;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0.75rem 0;
+}
+
+/* Full-bleed content variant for wide sections */
+.content--full {
+    max-width: 100%;
+    margin: 0;
+    padding: 2rem 3vw;
+    background: transparent;
+    border-top: none;
+    box-shadow: none;
+    border-radius: 0;
+    text-align: center;
+}
+.divisa-cards--centered {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    justify-items: center;
+}
+@media (max-width: 600px) {
+    /* Forza layout impilato per la sezione cavalli */
+    .divisa-cards--centered {
+        grid-template-columns: 1fr !important;
+        justify-items: stretch !important;
+        gap: 1rem;
+        padding: 0.8rem !important;
+    }
+    .divisa-cards--centered .divisa-card {
+        width: 100%;
+        max-width: 100%;
+    }
+    .divisa-card__img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: cover !important;
+    }
+}
+.content--secondary {
+    margin-top: 1rem;
+    border-top-color: #ff1493;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0 0;
+}
+.feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    color: #333333;
+}
+.feature-list i {
+    color: #dd52b8;
+    font-size: 1.1rem;
+    width: 1.25rem;
+    text-align: center;
+}
+
+/* ===== CALENDAR STYLES ===== */
+.content--calendar {
+    margin-top: 1rem;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.calendar-header h2 {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 1.8rem;
+    margin: 0;
+}
+.calendar-note {
+    font-family: 'Merriweather', serif;
+    color: #666;
+    font-size: 0.95rem;
+}
+.calendar-note i { color: #dd52b8; }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.calendar-item {
+    background: #fff7fb;
+    border: 1px solid rgba(221, 82, 184, 0.25);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 6px 18px rgba(221, 82, 184, 0.12);
+}
+.calendar-item--highlight {
+    background: #ffe9f6;
+    border-color: #ff1493;
+}
+.calendar-item__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: #dd52b8;
+    margin-bottom: 0.5rem;
+}
+.calendar-item__head i { font-size: 1.2rem; }
+.calendar-item__meta {
+    display: flex;
+    gap: 0.75rem;
+    color: #444;
+    font-size: 0.95rem;
+}
+.calendar-item__meta i { color: #999; }
+
+.calendar-footnote {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+@media (max-width: 480px) {
+    .calendar-header h2 { font-size: 1.5rem; }
+    .calendar-item__meta { flex-direction: column; gap: 0.25rem; }
+}
+
+@media (max-width: 768px) {
+    .content {
+        margin: 1rem 1rem;
+        padding: 1.25rem 1.25rem;
+        border-radius: 12px;
+    }
+    .content h2 {
+        font-size: 1.6rem;
+    }
+    .content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem 1.5rem;
+    }
+
+    .navbar-title h1 {
+        font-size: 1.3rem;
+    }
+
+    .navbar-brand img {
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0.8rem 1rem;
+    }
+
+    .navbar-title h1 {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .navbar-brand img {
+        height: 35px;
+    }
+
+    .hamburger .bar {
+        width: 22px;
+        height: 2.5px;
+    }
+}
+
+    .navbar-menu {
+        top: 70px;
+        right: 0;
+        left: auto;
+        background-color: #dd52b8;
+    }
+
+    .navbar-logo img {
+        height: 40px;
+    }
+
+
+@media (max-width: 480px) {
+    .navbar-container {
+        padding: 0.8rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .navbar-title h1 {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .navbar-logo img {
+        height: 35px;
+    }
+
+    .hamburger span {
+        width: 22px;
+        height: 2.5px;
+    }
+}
+
+/* ===== CONTACT STYLES ===== */
+.content--contact {
+    margin-top: 1rem;
+    border-top-color: #ff1493;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 0;
+    color: #333;
+    font-size: 1rem;
+}
+
+.contact-list a {
+    color: #dd52b8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.contact-list a:hover {
+    color: #ff1493;
+    text-decoration: underline;
+}
+
+.contact-list i {
+    color: #dd52b8;
+    font-size: 1.3rem;
+    width: 1.5rem;
+    text-align: center;
+}
+
+.contact-note {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+/* ===== DIVISA CARDS GRID ===== */
+.divisa-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.divisa-card {
+    background: #ffffff;
+    border: 1px solid rgba(221, 82, 184, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(221, 82, 184, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.divisa-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(221, 82, 184, 0.18);
+}
+
+.divisa-card__image {
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    background: #fff7fb;
+}
+.divisa-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.divisa-card__title {
+    font-family: 'Lobster', cursive;
+    font-size: 1.1rem;
+    color: #dd52b8;
+    text-align: center;
+    padding: 0.6rem 0.5rem 0.9rem;
+}
+
+.divisa-card__body {
+    padding: 0 1rem 1rem;
+}
+.divisa-card__body h4 {
+    font-family: 'Merriweather', serif;
+    font-size: 1rem;
+    color: #444;
+    margin: 0.5rem 0 0.25rem;
+}
+.divisa-card__body ul {
+    margin: 0 0 0.5rem 1rem;
+    padding-left: 0.75rem;
+}
+.divisa-card__body li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Responsive columns */
+@media (max-width: 1200px) {
+    .divisa-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 992px) {
+    .divisa-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .divisa-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+    .divisa-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== DIVISA FULL-WIDTH ROWS ===== */
+.divisa-section {
+    width: 100%;
+    background: transparent;
+}
+
+.divisa-grid-full {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    gap: 0;
+}
+
+.divisa-row {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem 1.5rem;
+    background: #fff7fb;
+    border: 1px solid rgba(221, 82, 184, 0.15);
+    box-shadow: 0 6px 18px rgba(221, 82, 184, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 500px;
+}
+.divisa-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(221, 82, 184, 0.15);
+}
+.divisa-row:nth-child(even) { background: #ffe9f6; }
+
+.divisa-row__image {
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 1rem;
+}
+.divisa-row__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+.divisa-row__body {
+    width: 100%;
+    text-align: center;
+    flex: 1;
+}
+.divisa-row__body h3 {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+.divisa-row__body h4 {
+    font-family: 'Merriweather', serif;
+    font-size: 0.9rem;
+    color: #444;
+    margin: 0.5rem 0 0.25rem;
+    font-weight: 600;
+}
+.divisa-row__body ul {
+    margin: 0 0 0.5rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #333;
+}
+.divisa-row__body li {
+    margin: 0.2rem 0;
+}
+
+@media (max-width: 1200px) {
+    .divisa-grid-full { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 992px) {
+    .divisa-grid-full { grid-template-columns: repeat(3, 1fr); }
+    .divisa-row { min-height: auto; }
+}
+@media (max-width: 768px) {
+    .divisa-grid-full { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+    .divisa-grid-full { grid-template-columns: 1fr; }
+}
+
+/* Nascondere gli stili vecchi delle righe */
+.divisa-list { display: none; }
+
+/* ===== DIVISA CARDS GRID ===== */
+.divisa-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    padding: 2rem;
+    max-width: 100%;
+}
+
+.divisa-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.divisa-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(221, 82, 184, 0.25);
+    border-color: #dd52b8;
+}
+
+.divisa-card__img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+    background: #f9f9f9;
+}
+
+.divisa-card__body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.divisa-card__title {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 1.3rem;
+    margin: 0 0 0.5rem;
+}
+
+.divisa-card__text {
+    font-family: 'Merriweather', serif;
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* ===== RESPONSIVE DIVISA CARDS ===== */
+@media (max-width: 1200px) {
+    .divisa-cards-grid { 
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.2rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .divisa-cards-grid { 
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        padding: 1.2rem;
+    }
+    
+    .divisa-card__img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .divisa-cards-grid { 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .divisa-card__body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .divisa-cards-grid { 
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        padding: 0.8rem;
+    }
+    
+    .divisa-card__img {
+        height: 180px;
+    }
+    
+    .divisa-card__title {
+        font-size: 1.1rem;
+    }
+    
+    .divisa-card__text {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== SPICE DETAIL PAGE STYLING ===== */
+.content.spice-detail {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.spice-header {
+    width: 100%;
+    background: linear-gradient(135deg, #fff7fb 0%, #ffe9f6 100%);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.spice-image {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(221, 82, 184, 0.2);
+}
+
+.spice-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.spice-title-box {
+    text-align: center;
+    flex: 1;
+    min-width: 300px;
+    margin-top: 50px;
+    margin-bottom: 75px;
+}
+
+.spice-title-box h1 {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.spice-subtitle {
+    font-family: 'Merriweather', serif;
+    color: #666;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.spice-content {
+    width: 100%;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.spice-section {
+    background: #fff7fb;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 5px solid #dd52b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.spice-section h2 {
+    font-family: 'Lobster', cursive;
+    color: #dd52b8;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.spice-section h3 {
+    font-family: 'Merriweather', serif;
+    color: #555;
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
+    font-weight: 600;
+}
+
+.spice-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0 1rem;
+}
+
+.spice-list li {
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    position: relative;
+    color: #333;
+    line-height: 1.6;
+    font-family: 'Merriweather', serif;
+}
+
+.spice-list li:before {
+    content: "♦";
+    position: absolute;
+    left: 0;
+    color: #ff1493;
+    font-weight: bold;
+}
+
+.spice-section__image {
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(221, 82, 184, 0.15);
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+}
+
+.spice-section__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.spice-back {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: #dd52b8;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-family: 'Lobster', cursive;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-back:hover {
+    background-color: #ff1493;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(221, 82, 184, 0.4);
+}
+
+/* ===== RESPONSIVE SPICE DETAIL ===== */
+@media (max-width: 992px) {
+    .spice-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .spice-image {
+        max-width: 300px;
+    }
+    
+    .spice-title-box h1 {
+        font-size: 2.5rem;
+    }
+    
+    .spice-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .spice-header {
+        padding: 1.5rem;
+    }
+    
+    .spice-image {
+        max-width: 100%;
+    }
+    
+    .spice-title-box h1 {
+        font-size: 2rem;
+    }
+    
+    .spice-content {
+        padding: 1rem;
+    }
+    
+    .spice-section {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .spice-header {
+        padding: 1rem;
+    }
+    
+    .spice-title-box h1 {
+        font-size: 1.5rem;
+    }
+    
+    .spice-title-box {
+        min-width: auto;
+    }
+    
+    .spice-content {
+        padding: 0.5rem;
+        grid-template-columns: 1fr;
+    }
+    
+    .spice-section {
+        padding: 0.75rem;
+        border-left-width: 3px;
+    }
+    
+    .spice-section h2 {
+        font-size: 1.2rem;
+    }
+}
+
+.divisa-cards-grid {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 2rem;
+}
+
+.divisa-cards--full {
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    max-width: 100%;
+}
+@media (max-width: 900px) {
+    .divisa-cards--full {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .divisa-cards--full,
+    .divisa-cards--centered {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+
+.divisa-cards--centered {
+    grid-template-columns: repeat(2, 420px); /* ⬅ card più grandi */
+    justify-content: center;
+    gap: 1.2rem;
+}
+.divisa-card__img {
+    object-fit: contain;
+}
+.divisa-cards--centered .divisa-card__img {
+    height: 280px;          /* ⬆ più alta */
+    object-fit: cover;     /* riempie bene */
+    background: #f9f9f9;
+}
+
+
