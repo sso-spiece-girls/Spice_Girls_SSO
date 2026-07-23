@@ -1009,4 +1009,139 @@
     background: #f9f9f9;
 }
 
+/* ===== DARK MODE ===== */
+[data-theme="dark"] {
+    --color-bg: #0d0d1a;
+    --color-bg-alt: #1a1025;
+    --color-text: #e8e0f0;
+    --color-text-light: #b8a8c8;
+    --color-white: #140d1f;
+}
+
+[data-theme="dark"] body {
+    background: linear-gradient(180deg, #0d0d1a 0%, #1a1025 50%, #0d0d1a 100%);
+    color: var(--color-text);
+}
+
+[data-theme="dark"] .navbar {
+    background: linear-gradient(135deg, #1a1025 0%, #2d1b3d 30%, #dd52b8 70%, #ff1493 100%);
+}
+
+[data-theme="dark"] .navbar-menu {
+    background: linear-gradient(135deg, #1a1025 0%, #2d1b3d 100%);
+    border-top: 2px solid #dd52b8;
+}
+
+[data-theme="dark"] .navbar-menu li a {
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .navbar-menu li a:hover {
+    background: linear-gradient(135deg, #dd52b8 0%, #ff1493 100%);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .content {
+    background: linear-gradient(135deg, #140d1f 0%, #1e1328 100%);
+    border: 1px solid rgba(221, 82, 184, 0.1);
+}
+
+[data-theme="dark"] .content p,
+[data-theme="dark"] .feature-list li,
+[data-theme="dark"] .contact-list li {
+    color: #d8d0e0;
+}
+
+[data-theme="dark"] .contact-note {
+    color: #b8a8c8;
+}
+
+/* ===== NAVBAR MENU BOX (theme toggle + social) ===== */
+.navbar-menu-box {
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    margin-top: auto;
+    padding: 0;
+}
+
+.menu-box-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* Theme toggle — stile compatto come Instagram */
+.menu-box-content .theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.menu-box-content .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Icone social nel menu */
+.menu-discord,
+.menu-instagram {
+    color: #ffffff;
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.menu-discord:hover {
+    transform: scale(1.15);
+    color: #5865F2;
+}
+
+.menu-instagram:hover {
+    transform: scale(1.15);
+    color: #ff1493;
+}
+
+/* Dark mode override per il box */
+[data-theme="dark"] .navbar-menu-box {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .menu-box-content {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .menu-box-content .theme-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .menu-box-content .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive per il menu box */
+@media (max-width: 768px) {
+    .menu-box-content {
+        gap: 1.2rem;
+        padding: 0.8rem 1rem;
+    }
+}
+
 

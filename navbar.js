@@ -28,4 +28,32 @@ document.addEventListener('DOMContentLoaded', function() {
             navbarMenu.classList.remove('active');
         }
     });
+
+    // ===== DARK MODE TOGGLE =====
+    const themeToggle = document.querySelector('.menu-box-content .theme-toggle');
+    if (themeToggle) {
+        // Carica tema salvato o default
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', function() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
+        });
+
+        function updateThemeIcon(theme) {
+            themeToggle.innerHTML = theme === 'dark'
+                ? '<i class="fa-solid fa-sun"></i>'
+                : '<i class="fa-solid fa-moon"></i>';
+            themeToggle.setAttribute('aria-label',
+                theme === 'dark'
+                    ? 'Passa alla modalità chiara'
+                    : 'Passa alla modalità scura'
+            );
+        }
+    }
 });
